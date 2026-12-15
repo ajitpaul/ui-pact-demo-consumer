@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>UI Pact — Checkout contract demo</title>
+<style>
+:root{color-scheme:light dark;font:16px/1.6 system-ui}body{max-width:760px;margin:48px auto;padding:0 20px}section{border:1px solid #8886;border-radius:12px;padding:24px;margin:20px 0}button,select{font:inherit;padding:8px 12px}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #548cff}pre{white-space:pre-wrap;overflow-wrap:anywhere} [role=option]{padding:8px 12px;cursor:pointer}[role=option].active{outline:2px solid #548cff;outline-offset:-2px}ul{list-style:none;padding:0;margin:8px 0}small{opacity:.8}
+</style></head>
+<body><header><small>UI PACT / CONSUMER DEMONSTRATION</small><h1>Same interface. Different behaviour.</h1><p>A checkout depends on a plan selector emitting changes only when the customer confirms a choice.</p></header>
+<section><label for="mode">Provider implementation</label> <select id="mode"><option value="baseline">Compatible baseline</option><option value="candidate">Regressed candidate</option></select><p>Open the selector, press ArrowDown, then Enter. Compare the simulated request log in both modes.</p><label id="plan-label">Subscription plan</label><div><button id="control" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="plan-label control">Basic</button><ul id="options" role="listbox" aria-labelledby="plan-label" hidden><li role="option" id="basic" tabindex="-1">Basic</li><li role="option" id="premium" tabindex="-1">Premium</li></ul></div><p>Confirmed plan: <strong id="confirmed">Basic</strong></p><button id="reset">Reset demo</button></section>
+<section><h2>Simulated checkout requests</h2><p id="status" role="status">No requests yet.</p><pre id="log">[]</pre><p><small>No network requests or payments are made.</small></p></section>
+<section><h2>Consumer contract</h2><p>Navigation must not emit a change. Confirmation must emit exactly one change with Premium.</p><a href="contracts/checkout.v2.json">View contract JSON</a> · <a href="https://github.com/ajitpaul/ui-pact">Verification engine</a></section>
+<script src="demo.js" defer></script></body></html>
