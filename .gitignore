@@ -1,0 +1,5 @@
+node_modules/
+.provider/
+dist/
+playwright-report/
+test-results/
